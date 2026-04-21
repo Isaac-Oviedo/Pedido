@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido</title>
+
+    <style>
+        img{
+            width: 200px;
+            height: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Pedido</h2>
+
+<form onsubmit="return validarFormulario()">
+
+    <label>Producto:</label>
+    <select id="producto" onchange="cambiarImagen()">
+        <option value="">Elija producto</option>
+        <option value="ordenador">Ordenador</option>
+        <option value="portatil">Portátil</option>
+        <option value="tablet">Tablet</option>
+    </select>
+
+    <br><br>
+
+    <img id="imagen" src="" alt="Producto">
+
+    <br><br>
+
+    Usuario:
+    <input type="text" id="usuario">
+
+    <br><br>
+
+    <input type="checkbox" id="condiciones">
+    He leído y acepto las condiciones
+
+    <br><br>
+
+    <button type="submit">Enviar</button>
+
+</form>
+
+<h3 id="error"></h3>
+
+<script>
+
+function cambiarImagen(){
+
+    let producto = document.getElementById("producto").value;
+    let imagen = document.getElementById("imagen");
+
+    if(producto == "ordenador"){
+        imagen.src = "ordenador.jpg";
+    } 
+    else if(producto == "portatil"){
+        imagen.src = "portatil.jpg";
+    } 
+    else if(producto == "tablet"){
+        imagen.src = "tablet.jpg";
+    } 
+    else {
+        imagen.src = "";
+    }
+
+}
+
+function validarFormulario(){
+
+    let producto = document.getElementById("producto");
+    let usuario = document.getElementById("usuario");
+    let condiciones = document.getElementById("condiciones");
+    let error = document.getElementById("error");
+
+    error.innerHTML = "";
+
+    if(producto.value == ""){
+        error.innerHTML = "Debes elegir un producto";
+        producto.focus();
+        return false;
+    }
+
+    if(usuario.value.length < 5){
+        error.innerHTML = "El usuario debe tener al menos 5 caracteres";
+        usuario.focus();
+        return false;
+    }
+
+    if(condiciones.checked == false){
+        error.innerHTML = "Debes aceptar las condiciones";
+        condiciones.focus();
+        return false;
+    }
+
+    error.innerHTML = "Formulario enviado correctamente";
+    return false; // (para que no recargue la página en este ejemplo)
+
+}
+
+</script>
+</body>
+</html>
